@@ -1,0 +1,71 @@
+.scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(#0d2138, #1f4a68 65%);
+}
+
+.stars {
+  position: absolute;
+  inset: 0 0 45%;
+  background-image:
+    radial-gradient(circle at 40px 60px, #fff 1.5px, transparent 2px),
+    radial-gradient(circle at 190px 130px, #fbeecb 2px, transparent 2.5px),
+    radial-gradient(circle at 260px 30px, #cfe3ee 1px, transparent 1.5px);
+  background-size: 310px 190px;
+}
+
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Each layer moves down by exactly one tile, so the loop has no visible jump. */
+.snowFar,
+.snowNear {
+  position: absolute;
+  inset: -400px 0 0;
+  will-change: transform;
+}
+
+.snowFar {
+  background-image:
+    radial-gradient(circle at 30px 40px, #fff 2px, transparent 2.5px),
+    radial-gradient(circle at 120px 150px, #fff 1.5px, transparent 2px),
+    radial-gradient(circle at 170px 90px, #fff 2px, transparent 2.5px);
+  background-size: 200px 200px;
+  opacity: 0.6;
+  animation: fallFar 16s linear infinite;
+}
+
+.snowNear {
+  background-image:
+    radial-gradient(circle at 60px 80px, #fff 4px, transparent 5px),
+    radial-gradient(circle at 250px 210px, #fff 3px, transparent 4px),
+    radial-gradient(circle at 340px 350px, #fff 4px, transparent 5px);
+  background-size: 400px 400px;
+  opacity: 0.8;
+  animation: fallNear 14s linear infinite;
+}
+
+@keyframes fallFar {
+  to {
+    transform: translateY(200px);
+  }
+}
+
+@keyframes fallNear {
+  to {
+    transform: translateY(400px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowFar,
+  .snowNear {
+    animation: none;
+  }
+}

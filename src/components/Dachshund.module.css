@@ -1,0 +1,131 @@
+/* The bottom offset follows the snow line, which scales with height or width. */
+.walker {
+  position: absolute;
+  bottom: max(16vh, 9vw);
+  left: 0;
+  width: 190px;
+  animation: walk 44s linear infinite;
+}
+
+.dog {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.coat {
+  fill: #d9bd92;
+}
+
+.farCoat {
+  fill: #b89a6e;
+}
+
+.tail {
+  fill: #d9bd92;
+  transform-origin: 54px 56px;
+  animation: wag 350ms ease-in-out infinite alternate;
+}
+
+.ear {
+  fill: #b08f62;
+  transform-origin: 180px 16px;
+  animation: flap 350ms ease-in-out infinite alternate;
+}
+
+.collar {
+  fill: #bf2c35;
+}
+
+.dark {
+  fill: #33241c;
+}
+
+.mouth {
+  fill: none;
+  stroke: #33241c;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.body {
+  animation: bob 350ms ease-in-out infinite alternate;
+}
+
+.legA,
+.legB {
+  transform-box: fill-box;
+  transform-origin: 40% 0;
+  animation: step 350ms ease-in-out infinite alternate;
+}
+
+.legB {
+  animation-direction: alternate-reverse;
+}
+
+/* The dog turns around while it is outside the screen. */
+@keyframes walk {
+  0% {
+    transform: translateX(-220px);
+  }
+
+  49.99% {
+    transform: translateX(calc(100vw + 30px));
+  }
+
+  50% {
+    transform: translateX(calc(100vw + 30px)) scaleX(-1);
+  }
+
+  100% {
+    transform: translateX(-220px) scaleX(-1);
+  }
+}
+
+@keyframes step {
+  from {
+    transform: rotate(20deg);
+  }
+
+  to {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes wag {
+  from {
+    transform: rotate(-10deg);
+  }
+
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes flap {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walker {
+    animation: none;
+    transform: translateX(calc(37vw - 95px));
+  }
+
+  .walker * {
+    animation: none;
+  }
+}
